@@ -20,6 +20,6 @@ public class AuthenticationManager implements ReactiveAuthenticationManager {
         CustomPrincipal principal = (CustomPrincipal) authentication.getPrincipal();
         return userService.getUserById(principal.getId()).filter(UserEntity::isEnabled)
                 .switchIfEmpty(Mono.error(new UnauthorizedException("User not found")))
-                .map(userEntity -> authentication);
+                .flatMap(userEntity -> Mono.just(authentication));
     }
 }

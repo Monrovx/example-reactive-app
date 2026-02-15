@@ -17,5 +17,4 @@ public class TokenDetails {
     private String token;
     private Date issuedAt;
     private Date expiresAt;
-
 }

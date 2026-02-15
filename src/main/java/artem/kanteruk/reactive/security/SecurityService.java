@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 @Component
@@ -51,7 +52,7 @@ public class SecurityService {
                 .setIssuedAt(createdDate)
                 .setExpiration(expirationDate)
                 .setId(UUID.randomUUID().toString())
-                .signWith(SignatureAlgorithm.HS256, Base64.getEncoder().encodeToString(secret.getBytes()))
+                .signWith(SignatureAlgorithm.HS256, secret.getBytes(StandardCharsets.UTF_8))
                 .compact();
 
         return TokenDetails.builder()
@@ -74,7 +75,6 @@ public class SecurityService {
                                 .userId(userEntity.getId())
                                 .build());
                     }
-                })
-                .switchIfEmpty(Mono.error(new UsernameNotFoundException(username)));
+                }).switchIfEmpty(Mono.error(new UsernameNotFoundException(username)));
     }
 }

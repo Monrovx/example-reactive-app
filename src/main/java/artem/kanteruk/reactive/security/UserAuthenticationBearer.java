@@ -20,6 +20,6 @@ public class UserAuthenticationBearer {
         Long principalId = Long.parseLong(subject);
         CustomPrincipal principal = new CustomPrincipal(principalId, username);
 
-        return Mono.justOrEmpty(new UsernamePasswordAuthenticationToken(principal, authorities));
+        return Mono.justOrEmpty(new UsernamePasswordAuthenticationToken(principal, null, authorities));
     }
 }

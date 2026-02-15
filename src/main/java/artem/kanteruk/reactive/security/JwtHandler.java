@@ -5,6 +5,7 @@ import artem.kanteruk.reactive.exception.UnauthorizedException;
 import io.jsonwebtoken.*;
 import reactor.core.publisher.Mono;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Date;
 
@@ -30,19 +31,10 @@ public class JwtHandler {
     }
 
     private Claims getClaimsFromToken(String token) {
-//        JwtParser jwtParser = Jwts.parser()
-//                .setSigningKey(Base64.getEncoder().encodeToString(secret.getBytes()))
-//                .build();
-        Jws<Claims> jws = Jwts.parser()
-                .setSigningKey(Base64.getEncoder().encodeToString(secret.getBytes()))  // или setSigningKey для старых версий
+        return Jwts.parser()
+                .setSigningKey(secret.getBytes(StandardCharsets.UTF_8))
                 .build()
-                .parseSignedClaims(token);
-//        Jwe<Claims> jwe = Jwts.parser()
-//                .decryptWith(privateKey)  // ключ для расшифровки
-//                .build()
-//                .parseEncryptedClaims(token);
-        return jws.getPayload();
-//        return jwtParser.parseEncryptedClaims(token).getPayload();
+                .parseSignedClaims(token).getPayload();
     }
 
     public static class VerificationResult {
