@@ -14,3 +14,19 @@ spring:
     enabled: true
     user: postgres
     password: admin
+
+jwt:
+  password:
+    encoder:
+      secret: jdabhfuir4hi9ugnaodnfveofgpadsjavamovef_dfmnodf # maybe mistake
+      iteration: 64
+      keyLength: 256
+  secret: fjanfanjkfgadfshgjihasdpifghaopsdhfgahsdpghapsdhgopahsdopghAISDHFBBJHED # maybe mistake
+  expiration: 3600
+  issuer: reactive-server
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    io.jsonwebtoken: DEBUG
+    artem.kanteruk.reactive: DEBUG
