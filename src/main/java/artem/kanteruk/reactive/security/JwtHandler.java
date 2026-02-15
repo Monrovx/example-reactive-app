@@ -6,7 +6,6 @@ import io.jsonwebtoken.*;
 import reactor.core.publisher.Mono;
 
 import java.nio.charset.StandardCharsets;
-import java.util.Base64;
 import java.util.Date;
 
 public class JwtHandler {

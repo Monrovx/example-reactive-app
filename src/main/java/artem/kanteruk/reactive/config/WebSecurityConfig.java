@@ -3,14 +3,12 @@ package artem.kanteruk.reactive.config;
 import artem.kanteruk.reactive.security.AuthenticationManager;
 import artem.kanteruk.reactive.security.BearerTokenServerAuthenticationConverter;
 import artem.kanteruk.reactive.security.JwtHandler;
-import lombok.Builder;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableReactiveMethodSecurity;
 import org.springframework.security.config.web.server.SecurityWebFiltersOrder;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
@@ -38,7 +36,6 @@ public class WebSecurityConfig {
                         .permitAll().anyExchange().authenticated()
                 )
                 .exceptionHandling(spec -> spec.authenticationEntryPoint((swe, e) -> {
-                            e.printStackTrace();
                             log.error("In springSecurityFilterChain - unauthorized error {}", e.getMessage());
                             return Mono.fromRunnable(() -> swe.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED));
                         }).accessDeniedHandler((swe, e) -> {
