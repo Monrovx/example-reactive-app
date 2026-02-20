@@ -7,6 +7,7 @@ import artem.kanteruk.reactive.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
@@ -29,7 +30,7 @@ public class ContentService {
                                 .authorId(userId)
                                 .build())
                 ).map(postMapper::toDto)
-                .doOnSuccess(post -> log.info("Post with id {} created successful", post.getId()));
+                .doOnSuccess(post -> log.info("Post with id - {} created successful", post.getId()));
     }
 
     public Mono<PostDto> updatePost(Long userId, PostDto postDto) {
@@ -43,12 +44,18 @@ public class ContentService {
                                 .authorId(userId)
                                 .build())
                 ).map(postMapper::toDto)
-                .doOnSuccess(post -> log.info("Post with id {} updated successful", post.getId()));
+                .doOnSuccess(post -> log.info("Post with id - {} updated successful", post.getId()));
     }
 
     public Mono<UUID> deletePost(UUID postId) {
         return postRepository.deleteById(postId)
                 .thenReturn(postId)
-                .doOnSuccess(post -> log.info("Post with id {} deleted successful", postId));
+                .doOnSuccess(post -> log.info("Post with id - {} deleted successful", postId));
+    }
+
+    public Flux<PostDto> getAllPostsForUser(Long userId) {
+        return postRepository.findAllByAuthorId(userId)
+                .map(postMapper::toDto)
+                .doFinally(signalType -> log.info("Received all posts for user with id - {}", userId));
     }
 }

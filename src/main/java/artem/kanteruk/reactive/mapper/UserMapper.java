@@ -8,8 +8,8 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface UserMapper {
 
-    UserDto map(UserEntity userEntity);
+    UserDto toDto(UserEntity userEntity);
 
     @InheritInverseConfiguration
-    UserEntity map(UserDto userDto);
+    UserEntity toEntity(UserDto userDto);
 }

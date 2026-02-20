@@ -24,8 +24,8 @@ public class AuthControllerV1 {
 
     @PostMapping("/register")
     public Mono<UserDto> register(@RequestBody UserDto userDto) {
-        UserEntity entity = userMapper.map(userDto);
-        return userService.registerUser(entity).map(userMapper::map);
+        UserEntity entity = userMapper.toEntity(userDto);
+        return userService.registerUser(entity).map(userMapper::toDto);
     }
 
     @PostMapping("/login")
@@ -44,6 +44,6 @@ public class AuthControllerV1 {
     @GetMapping("/info")
     public Mono<UserDto> getUserInfo(Authentication authentication) {
         CustomPrincipal principal = (CustomPrincipal) authentication.getPrincipal();
-        return userService.getUserById(principal.getId()).map(userMapper::map);
+        return userService.getUserById(principal.getId()).map(userMapper::toDto);
     }
 }

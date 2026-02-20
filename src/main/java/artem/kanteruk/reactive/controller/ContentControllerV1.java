@@ -6,6 +6,7 @@ import artem.kanteruk.reactive.service.ContentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -20,6 +21,12 @@ public class ContentControllerV1 {
     public Mono<PostDto> addPost(@RequestBody PostDto postDto, Authentication authentication) {
         CustomPrincipal principal = (CustomPrincipal) authentication.getPrincipal();
         return contentService.addPost(principal.getId(), postDto);
+    }
+
+    @GetMapping("/post/all")
+    public Flux<PostDto> getAllPosts(Authentication authentication) {
+        CustomPrincipal principal = (CustomPrincipal) authentication.getPrincipal();
+        return contentService.getAllPostsForUser(principal.getId());
     }
 
     @PutMapping("/post/update")
