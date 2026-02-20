@@ -15,7 +15,6 @@ import java.util.Date;
 @NoArgsConstructor
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class AuthResponseDto {
-
     private Long userId;
     private String token;
     private Date issuedAt;

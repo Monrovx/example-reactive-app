@@ -22,7 +22,6 @@ public class AuthControllerV1 {
     private final UserService userService;
     private final UserMapper userMapper;
 
-
     @PostMapping("/register")
     public Mono<UserDto> register(@RequestBody UserDto userDto) {
         UserEntity entity = userMapper.map(userDto);
