@@ -30,7 +30,7 @@ public class ContentControllerV1 {
     }
 
     @PutMapping("/post/update")
-    public Mono<PostDto> updatePost(@RequestBody PostDto postDto, Authentication authentication) {
+    public Mono<Integer> updatePost(@RequestBody PostDto postDto, Authentication authentication) {
         CustomPrincipal principal = (CustomPrincipal) authentication.getPrincipal();
         return contentService.updatePost(principal.getId(), postDto);
     }
