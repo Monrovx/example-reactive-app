@@ -13,8 +13,9 @@ import java.util.UUID;
 public interface PostRepository extends R2dbcRepository<PostEntity, UUID> {
 
     @Modifying
-    @Query("UPDATE posts SET title = :#{#post.title}, content = :#{#post.content} WHERE post_id = :postId")
-    Mono<Integer> updateByPostId(@Param("postId") UUID postId, @Param("post") PostEntity post);
+    @Query("UPDATE posts SET title = :#{#post.title}, content = :#{#post.content} " +
+            "WHERE post_id = :#{#post.postId} AND author_id = :#{#post.authorId}")
+    Mono<Integer> updateByPostId(@Param("post") PostEntity post);
 
     Flux<PostEntity> findAllByAuthorId(Long authorId);
 }

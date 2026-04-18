@@ -29,17 +29,13 @@ public class ContentService {
                                 .tags(it.getTags())
                                 .authorId(userId)
                                 .build())
-                ).map(it -> {
-                    it.getContent();
-                 return postMapper.toDto(it);
-                })
+                ).map(postMapper::toDto)
                 .doOnSuccess(post -> log.info("Post with id - {} created successful", post.getId()));
     }
 
     public Mono<Integer> updatePost(Long userId, PostDto postDto) {
         return Mono.just(postDto.toBuilder().createdAt(LocalDateTime.now()).build())
                 .flatMap(it -> postRepository.updateByPostId(
-                        postDto.getId(),
                         PostEntity.builder()
                                 .title(it.getTitle())
                                 .content(it.getContent())
