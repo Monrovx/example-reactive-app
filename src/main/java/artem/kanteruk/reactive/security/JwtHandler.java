@@ -16,7 +16,7 @@ public class JwtHandler {
     }
 
     public Mono<VerificationResult> check(String token) {
-        return Mono.just(verify(token))
+        return Mono.fromCallable(() -> verify(token))
                 .onErrorResume(e -> Mono.error(new UnauthorizedException(e.getMessage())));
     }
 
