@@ -17,5 +17,6 @@ public interface PostRepository extends R2dbcRepository<PostEntity, UUID> {
             "WHERE post_id = :#{#post.postId} AND author_id = :#{#post.authorId}")
     Mono<Integer> updateByPostId(@Param("post") PostEntity post);
 
-    Flux<PostEntity> findAllByAuthorId(Long authorId);
+    @Query("SELECT * FROM posts WHERE author_id = :authorId ORDER BY created_at DESC ")
+    Flux<PostEntity> findAllByAuthorId(@Param("authorId") Long authorId);
 }
