@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: webflux-test
+    name: poster-webflux
   r2dbc:
     url: r2dbc:pool:postgres://localhost:9090/reactive
     username: postgres
@@ -30,3 +30,11 @@ logging:
     org.springframework.security: DEBUG
     io.jsonwebtoken: DEBUG
     artem.kanteruk.reactive: DEBUG
+management:
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  endpoints:
+    web:
+      exposure:
+        include: prometheus, health
