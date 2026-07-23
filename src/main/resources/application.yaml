@@ -18,10 +18,10 @@ spring:
 jwt:
   password:
     encoder:
-      secret: jdabhfuir4hi9ugnaodnfveofgpadsjavamovef_dfmnodf # maybe mistake
+      secret: jdabhfuir4hi9ugnaodnfveofgpadsjavamovef_dfmnodf
       iteration: 64
       keyLength: 256
-  secret: fjanfanjkfgadfshgjihasdpifghaopsdhfgahsdpghapsdhgopahsdopghAISDHFBBJHED # maybe mistake
+  secret: fjanfanjkfgadfshgjihasdpifghaopsdhfgahsdpghapsdhgopahsdopghAISDHFBBJHED
   expiration: 3600
   issuer: reactive-server
 

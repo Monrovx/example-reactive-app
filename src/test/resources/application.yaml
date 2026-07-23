@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: webflux-test
+  r2dbc:
+    url: r2dbc:pool:postgres://localhost:9090/reactive
+    username: postgres
+    password: admin
+  flyway:
+    url: jdbc:postgresql://localhost:9090/reactive
+    locations: classpath:db/migration
+    enabled: true
+    user: postgres
+    password: admin
+
+jwt:
+  password:
+    encoder:
+      secret: qwertyuiopasdfghjklzxcvbnmwertyuiocgasdfhsdfhsdfp
+      iteration: 64
+      keyLength: 256
+  secret: asdfghjklasdfghjklqwertyuiop
+  expiration: 3600
+  issuer: reactive-server
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    io.jsonwebtoken: DEBUG
+    artem.kanteruk.reactive: DEBUG
